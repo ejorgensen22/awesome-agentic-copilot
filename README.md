@@ -1,23 +1,25 @@
 # Awesome Agentic Copilot
 
-My personal fork/extension of awesome patterns for GitHub Agentic Workflows, focused on secure AWS integrations and production-ready examples.
+A curated collection of production-ready **GitHub Agentic Workflows** focused on AWS integration, Copilot-powered automation, and reusable patterns.
 
-## Featured Workflow: AWS Daily Resource Health & Cost Report
+## Features
+- Secure AWS OIDC authentication via `pre-agent-steps`
+- Shared components for DRY workflows
+- Network firewall best practices
+- Safe outputs and guardrails
 
-This workflow demonstrates:
-- Pre-agent AWS OIDC authentication
-- Network firewall configuration for AWS APIs
-- Safe outputs for issue creation
-- Natural language agent instructions
+## Workflows
 
-See `.github/workflows/aws-daily-report.md`
+### AWS Daily Resource Health & Cost Report
+`.github/workflows/aws-daily-report.md`
 
-## Quick Start
-1. Install `gh aw` extension
-2. Clone this repo
-3. Customize AWS role ARN and secrets
-4. `gh aw compile` and push
+## Shared Components
+`shared/aws-oidc-auth.md`
 
-Inspired by [GitHub awesome-copilot](https://github.com/github/awesome-copilot) and official Agentic Workflows.
+## Getting Started
+1. `gh extension install github/gh-aw`
+2. Customize the AWS role ARN in `shared/aws-oidc-auth.md`
+3. `gh aw compile`
+4. Commit & push the `.md` + generated `.lock.yml`
 
-Contributions welcome!
+Contribute more workflows via PRs!

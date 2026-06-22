@@ -9,8 +9,8 @@ permissions:
   issues: write
   id-token: write
 
-env:
-  AWS_REGION: us-east-1
+imports:
+  - ../../shared/aws-oidc-auth.md
 
 tools:
   bash: true
@@ -21,25 +21,6 @@ safe-outputs:
   create-issue:
     title-prefix: "[AWS Daily Report] "
     labels: [report, aws, daily]
-
-pre-agent-steps:
-  - name: Configure AWS Credentials
-    uses: aws-actions/configure-aws-credentials@v4
-    with:
-      role-to-assume: arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/GitHubAgenticRole
-      aws-region: ${{ env.AWS_REGION }}
-      role-session-name: github-agentic-${{ github.run_id }}
-
-  - name: Verify AWS Access
-    run: |
-      aws sts get-caller-identity
-      echo "✅ AWS credentials configured successfully"
-
-network:
-  allowed:
-    - defaults
-    - github
-    - amazonaws.com
 
 ---
 
@@ -59,7 +40,7 @@ You are an expert DevOps/SRE analyst. Generate a concise, actionable daily repor
 2. **Analyze & Summarize**:
    - Highlight anomalies, cost spikes, or optimization opportunities.
    - Provide actionable recommendations.
-   - Include key metrics and trends.
+   - Include key metrics in Markdown tables.
 
 3. **Output**:
-   - Create a new GitHub Issue with the report using Markdown tables and clear formatting.
+   Create a new GitHub Issue with the report using safe-outputs.
